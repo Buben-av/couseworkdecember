@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "Location": {
+      "title": "Location",
+      "description": "Information about a tour or point of interest.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "city": { "type": "string" },
+        "rating": { "type": "number" },
+        "avg_price": { "type": "number" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "city", "latitude", "longitude"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile data.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["tourist", "guide", "admin"] },
+        "avatarUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "A tour booking by a tourist.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "locationId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled"] },
+        "date": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "locationId", "status"]
+    }
+  },
+  "firestore": {
+    "/locations": {
+      "schema": "Location",
+      "description": "Public list of tours and sights."
+    },
+    "/users": {
+      "schema": "User",
+      "description": "User profiles."
+    },
+    "/users/{userId}/bookings": {
+      "schema": "Booking",
+      "description": "Individual user bookings."
+    }
+  }
+}

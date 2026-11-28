@@ -1,0 +1,46 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Нативные папки генерируются командой `npx expo prebuild`
+/android
+/ios
+.expo/
+
+/Готовая курсовая/
+/repomix-output.xml
+
+
+# Локальные настройки, учётные данные и ключи подписи
+.idea/
+.vscode/
+.firebase/
+.firebaserc
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pfx
+*.pem
+*.key
+*.mobileprovision
+id_rsa*
+id_ed25519*
+google-services.json
+GoogleService-Info.plist
+credentials*.json
+*service-account*.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+firebase-source-config.json
+*.apk
+*.aab
+*.ipa
+*.tsbuildinfo
+/repomix-output*
+/couseworkdecember/

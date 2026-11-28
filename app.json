@@ -1,0 +1,81 @@
+{
+  "expo": {
+    "name": "TravelBy",
+    "slug": "travel-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "scheme": "travelby",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.artem123b.travelapp",
+      "associatedDomains": [
+        "applinks:travelby.app"
+      ],
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "TravelBy подключается к серверу поездок в вашей сети Wi-Fi.",
+        "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true },
+        "NSMicrophoneUsageDescription": "Нужно для голосовых команд ассистенту «Гид» и для фразы-активатора «Привет, Гид».",
+        "NSLocationWhenInUseUsageDescription": "Нужно, чтобы «Гид» мог находить места по пути и считать, успеваете ли вы куда-то.",
+        "NSSpeechRecognitionUsageDescription": "Нужно, чтобы распознавать ваши голосовые команды ассистенту «Гид»."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.artem123b.travelapp",
+      "permissions": [
+        "RECORD_AUDIO",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "travelby.app",
+              "pathPrefix": "/assistant"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Нужно, чтобы «Гид» мог находить места по пути и считать, успеваете ли вы куда-то."
+        }
+      ],
+      "expo-asset",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Нужно для голосовых команд ассистенту «Гид» и для фразы-активатора «Привет, Гид»."
+        }
+      ],
+      [
+        "react-native-vosk",
+        {
+          "models": ["assets/model-ru"],
+          "iOSMicrophonePermission": "Нужно для голосовых команд ассистенту «Гид» и для фразы-активатора «Привет, Гид»."
+        }
+      ],
+      "./plugins/withAppActions",
+      "./plugins/withLocalApi"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "480bafba-d517-46a6-ac53-a65b11c6c87a"
+      }
+    }
+  }
+}

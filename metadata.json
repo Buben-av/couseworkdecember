@@ -1,0 +1,12 @@
+{
+  "name": "TravelBY: AI Tour Orchestrator",
+  "description": "An AI-powered mobile application for automating personalized tourist routes across Belarus based on user interests, budget, and group composition.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "AI Route Generation",
+    "Real-time Maps",
+    "Booking System"
+  ]
+}
